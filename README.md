@@ -1,6 +1,6 @@
 # SMS \& Email Spam Detection System
 
-A beginner-friendly BCA (AI) machine-learning project that classifies pasted SMS or email text as **Spam** or **Not Spam (Ham)**. The project includes a Streamlit interface, a model-training script, a Jupyter notebook, and viva/presentation notes.
+Hello every one I'm Genome this is my BCA (AI) machine-learning project that classifies pasted SMS or email text as **Spam** or **Not Spam (Ham)**. The project includes a Streamlit interface, a model-training script, a Jupyter notebook, and viva/presentation notes.
 
 ## Project overview
 
