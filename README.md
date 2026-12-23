@@ -1,102 +1,190 @@
 # SMS & Email Spam Detection System
 
-A beginner-friendly BCA (AI) machine-learning project that classifies a text message as **Spam** or **Not Spam (Ham)**. It includes a Streamlit web app, a training script, a Jupyter notebook, and viva preparation.
+A beginner-friendly BCA (AI) machine-learning project that classifies pasted SMS or email text as **Spam** or **Not Spam (Ham)**. The project includes a Streamlit interface, a model-training script, a Jupyter notebook, and viva/presentation notes.
 
-## 1. What this project does
-- Accepts SMS or email text from the user.
-- Converts text into numerical features using **TF-IDF**.
-- Predicts Spam / Not Spam using **Multinomial Naive Bayes**.
-- Shows a confidence/probability bar in the Streamlit app.
-- Trains and evaluates the model with a train/test split.
+## Project overview
 
-> Academic note: The included starter email examples are small demonstration data, not a large representative email corpus. The main public benchmark used here is the UCI SMS Spam Collection. For a stronger email-specific evaluation, add a properly labelled public email corpus and retrain. This project is a learning prototype, not a production email security filter.
+Spam messages may contain unwanted promotions, fake prizes, suspicious links, or phishing attempts. This project demonstrates how supervised machine learning can learn patterns from labelled text and classify a new message.
 
-## 2. Project structure
+### Main features
+
+- Classifies pasted SMS and email text as Spam or Not Spam.
+- Displays an estimated spam probability.
+- Uses TF-IDF to convert text into numerical features.
+- Uses Multinomial Naive Bayes for classification.
+- Provides a Streamlit web interface.
+- Includes a Jupyter notebook and a separate training script.
+
+> **Important:** This is an educational prototype. It does not connect to Gmail or read inboxes. It only analyses text pasted by the user. Predictions are estimates and are not a guarantee that a message is safe.
+
+## Technologies used
+
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Pandas | Loading and handling tabular data |
+| Scikit-learn | Text vectorization, model training and evaluation |
+| TF-IDF | Converts message text into numerical features |
+| Multinomial Naive Bayes | Classification algorithm |
+| Streamlit | Interactive web application |
+| Joblib | Saving and loading the trained model |
+| Jupyter Notebook | Exploring and explaining the workflow |
+
+## How the system works
+
+```text
+User pastes an SMS or email
+            |
+            v
+       TF-IDF vectorizer
+            |
+            v
+  Trained Multinomial Naive Bayes
+            |
+            v
+   Spam / Not Spam prediction
+            |
+            v
+ Estimated spam probability shown
+```
+
+## Dataset
+
+- **SMS data:** UCI SMS Spam Collection, containing 5,574 labelled SMS messages.
+- **Email examples:** `data/email_samples.csv` contains 40 small, hand-written teaching examples to demonstrate email text input.
+
+The email examples are not a large representative email corpus. Therefore, the reported test metrics should not be interpreted as a validated email-specific performance result.
+
+Dataset source: [UCI SMS Spam Collection](https://archive.ics.uci.edu/dataset/228/sms+spam+collection)  
+Citation: Almeida, T. A. and Hidalgo, J. M. (2011), SMS Spam Collection, UCI Machine Learning Repository. DOI: [10.24432/C5CC84](https://doi.org/10.24432/C5CC84).
+
+## Model and evaluation
+
+The project uses a Scikit-learn pipeline containing:
+
+1. `TfidfVectorizer` — lowercases text, removes English stop words, and creates unigram and bigram features.
+2. `MultinomialNB` — learns the relationship between text features and the two message classes.
+
+The combined dataset is split into 80% training data and 20% test data, using `random_state=42` and stratification.
+
+### Recorded test results
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 96.35% |
+| Spam precision | 1.00 |
+| Spam recall | 0.72 |
+| Spam F1-score | 0.84 |
+
+Confusion matrix (rows = actual class, columns = predicted class; order: Not Spam, Spam):
+
+```text
+                Predicted
+                Not Spam  Spam
+Actual Not Spam    907      0
+Actual Spam         38     97
+```
+
+**Interpretation:** The model correctly classified 907 not-spam messages and 97 spam messages in the recorded test run. It missed 38 actual spam messages. Although overall accuracy is 96.35%, spam recall is 0.72, so improving the detection of missed spam messages is a useful next step.
+
+These are the results from the recorded run. Results may vary if the dataset or training process changes.
+
+## Project structure
+
 ```text
 SMS_Email_Spam_Detection_BCA/
 ├── app.py
 ├── train_model.py
+├── train_model_old.py
 ├── requirements.txt
 ├── README.md
-├── VIVA_QUESTIONS.md
 ├── PRESENTATION_SCRIPT.md
+├── VIVA_QUESTIONS.md
 ├── data/
 │   └── email_samples.csv
-├── models/                 # model files are created after training
+├── models/
+│   └── spam_model.joblib
 └── notebooks/
     └── Spam_Detection.ipynb
 ```
 
-## 3. Setup (Windows)
-Open Command Prompt / Terminal inside this project folder.
+`train_model_old.py` is an earlier backup of the training script and is not required to run the current project.
+
+## Installation and setup (Windows)
+
+Open Command Prompt in the project folder.
+
+### 1. Create and activate a virtual environment
 
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
 ```
 
-If PowerShell blocks activation, use Command Prompt, or run:
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.venv\Scripts\Activate.ps1
+### 2. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
 ```
 
-## 4. Train the model
+### 3. Train the model
+
 ```bash
 python train_model.py
 ```
-The script downloads the official UCI SMS Spam Collection through `ucimlrepo` (internet required), combines it with the small email demonstration CSV, trains the model, prints evaluation metrics, and saves files in `models/`.
 
-## 5. Run the web application
+The training script downloads the UCI SMS dataset from the UCI repository, combines it with the email teaching examples, trains the model, prints evaluation metrics, and saves the model to `models/spam_model.joblib`.
+
+An internet connection is required for the first training run.
+
+### 4. Start the Streamlit app
+
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
-A browser tab should open. Choose SMS or Email, paste text, and click **Check Message**.
 
-## 6. Run the Jupyter notebook
+Open the local URL shown in the terminal, usually `http://localhost:8501`.
+
+## How to use the application
+
+1. Choose **SMS** or **Email** from the message-type dropdown.
+2. Paste the message text into the text area.
+3. Click **Check Message**.
+4. Read the Spam / Not Spam prediction and estimated spam probability.
+
+## Jupyter Notebook
+
+To explore the machine-learning workflow:
+
 ```bash
 jupyter notebook
 ```
-Open `notebooks/Spam_Detection.ipynb` and run cells from top to bottom. The notebook downloads the SMS dataset using `ucimlrepo`.
 
-## 7. GitHub upload
-1. Sign in at https://github.com/ and click **New repository**.
-2. Repository name: `sms-email-spam-detection-bca`.
-3. Set it to **Public** (or Private if your college requires).
-4. Do not add a README or .gitignore on GitHub because these are already in this folder.
-5. Open terminal in this project folder and run:
+Open `notebooks/Spam_Detection.ipynb` and run the cells from top to bottom. The notebook demonstrates loading data, splitting it, training the pipeline, evaluating predictions, testing a sample, and saving the model.
 
-```bash
-git init
-git add .
-git commit -m "Initial commit - SMS and Email Spam Detection"
-git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/sms-email-spam-detection-bca.git
-git push -u origin main
-```
-Replace `YOUR-USERNAME` with your GitHub username. If Git asks you to sign in, complete the browser sign-in prompt. Never share your password or token.
+## Limitations and future improvements
 
-### Upload without commands
-You can also create the repository on GitHub, open it, choose **Add file → Upload files**, drag the project files/folders into the page, and click **Commit changes**. The command-line method is better for future updates.
+- The email demonstration dataset is small; add a larger labelled email dataset for meaningful email-specific evaluation.
+- Spam recall can be improved by comparing algorithms, tuning model parameters, and adjusting the classification threshold.
+- Add multilingual SMS/email data to support more languages.
+- Test the model on a separate, newer dataset to assess how well it generalises.
+- Add a confusion-matrix visualisation and more detailed evaluation charts.
 
-## 8. Common problems
-- `ModuleNotFoundError`: activate `.venv` and run `pip install -r requirements.txt`.
-- `ucimlrepo` download error: check internet, then retry `python train_model.py`.
-- `Model not found`: run `python train_model.py` before starting Streamlit.
-- `streamlit is not recognized`: use `python -m streamlit run app.py`.
-- Wrong folder: terminal path should end with `SMS_Email_Spam_Detection_BCA`.
+## Project learning outcomes
 
-## 9. Dataset and attribution
-SMS Spam Collection: Almeida, T. & Hidalgo, J. (2011), UCI Machine Learning Repository, DOI: https://doi.org/10.24432/C5CC84. UCI lists the dataset under CC BY 4.0. Dataset page: https://archive.ics.uci.edu/dataset/228/sms+spam+collection
+Through this project, the student practises:
 
-Email starter examples in `data/email_samples.csv` are small hand-written teaching examples for demonstrating the same text-classification workflow. They are not a substitute for a large public email dataset.
+- Understanding supervised machine learning and text classification.
+- Preparing labelled text data.
+- Applying TF-IDF vectorization.
+- Training a Multinomial Naive Bayes classifier.
+- Evaluating a model with accuracy, precision, recall, F1-score, and a confusion matrix.
+- Building a simple ML web app with Streamlit.
+- Saving a trained model with Joblib.
+- Managing and publishing source code using Git and GitHub.
 
-## 10. Important concepts
-- **Spam:** unwanted or fraudulent message.
-- **Ham:** legitimate message.
-- **TF-IDF:** gives higher importance to useful words and lower importance to very common words.
-- **Naive Bayes:** a probability-based classification algorithm using Bayes' theorem and a simplifying independence assumption.
-- **Train/test split:** keeps some data aside to test the model on examples it did not train on.
-- **Accuracy:** fraction of all predictions that are correct. Also inspect precision, recall and F1-score, especially when spam is less common.
+## Author
+
+BCA (Artificial Intelligence) student project.
+
+Repository: [SMS-Email-spam-detection](https://github.com/Genome-Sep/SMS-Email-spam-detection)
