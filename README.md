@@ -30,31 +30,20 @@ Spam messages may contain unwanted promotions, fake prizes, suspicious links, or
 |Joblib|Saving and loading the trained model|
 |Jupyter Notebook|Exploring and explaining the workflow|
 
-## \## Application Screenshots
 
-## 
+## Application Screenshots
 
-## \### 1. Spam SMS Detection
+### 1. Spam SMS Detection
 
-## !\[Spam SMS](screenshots/spam\_sms.png)
+![Spam SMS Detection](./screenshots/spam_sms.png)
 
-## 
+### 2. Normal SMS Detection
 
-## \### 2. Normal SMS Detection
+![Normal SMS Detection](./screenshots/normal_sms.png)
 
-## !\[Normal SMS](screenshots/normal\_sms.png)
+### 3. Spam Email Detection
 
-## 
-
-## \### 3. Spam Email Detection
-
-## !\[Spam Email](screenshots/spam\_email.png)
-
-## 
-
-
-
-## How the system works
+![Spam Email Detection](./screenshots/spam_email.png)
 
 ```text
 User pastes an SMS or email
