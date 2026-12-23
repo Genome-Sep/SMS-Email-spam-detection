@@ -35,16 +35,15 @@ Spam messages may contain unwanted promotions, fake prizes, suspicious links, or
 
 ### 1. Spam SMS Detection
 
-![Spam SMS Detection](./screenshots/spam_sms.png)
+<img src="screenshots/spam_sms.png" width="500" alt="Spam SMS Detection">
 
 ### 2. Normal SMS Detection
 
-![Normal SMS Detection](./screenshots/normal_sms.png)
+<img src="screenshots/normal_sms.png" width="500" alt="Normal SMS Detection">
 
 ### 3. Spam Email Detection
 
-![Spam Email Detection](./screenshots/spam_email.png)
-
+<img src="screenshots/spam_email.png" width="500" alt="Spam Email Detection">
 ```text
 User pastes an SMS or email
             |
